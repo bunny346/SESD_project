@@ -1,0 +1,77 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1724;
+  --accent:#0ea5a4;
+  --muted:#94a3b8;
+  --glass:rgba(255,255,255,0.03);
+  --panel:#071428;
+  --accent-2:#6366f1;
+  --white:#e6eef6;
+  --shadow: 0 6px 20px rgba(2,6,23,0.6);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%; margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#071428,#07142a); color:var(--white); -webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+.centered-card{display:flex;align-items:center;justify-content:center;height:100%}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px; padding:20px; width:420px; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,0.03)}
+.login-card .brand{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#042024;font-size:20px}
+.logo.small{width:36px;height:36px;border-radius:8px;font-size:12px}
+
+h1{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:13px}
+.small-muted{color:var(--muted);font-size:12px}
+.hint{margin-top:10px;font-size:12px;color:var(--muted)}
+
+.form{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.label{font-size:13px;color:var(--muted);margin-bottom:6px}
+.input{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:var(--white);outline:none}
+.input:focus{box-shadow:0 0 0 3px rgba(14,165,164,0.08);border-color:rgba(14,165,164,0.18)}
+
+.btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:var(--glass);color:var(--white);cursor:pointer;font-weight:700}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#042024;border:none}
+
+.row{display:flex;align-items:center}
+.row.space{justify-content:space-between}
+.row.gap{gap:8px}
+.select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:var(--white)}
+
+.hidden{display:none}
+
+/* App layout */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005))}
+.topbar .left{display:flex;gap:12px;align-items:center}
+.topbar h2{margin:0;font-size:16px}
+.kpi{display:flex;gap:12px;align-items:center}
+.kpi-card{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.kpi-number{font-weight:800;font-size:18px}
+.user-menu{display:flex;gap:8px;align-items:center}
+
+/* layout */
+.layout{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px}
+.sidebar{padding-right:6px;overflow:auto}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);margin-bottom:12px}
+.small-panel{padding:10px}
+.list{max-height:260px;overflow:auto;padding-top:6px}
+.control-row{margin-bottom:10px}
+
+.content{position:relative;min-height:70vh}
+.map{height:70vh;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);background:#e6eef6}
+.control-floating{position:absolute;right:18px;top:18px;width:300px;opacity:0.98}
+
+.footer{padding:12px 18px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)}
+
+.list .item{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+.list .item .meta{font-size:13px;color:var(--muted)}
+.list .item .badge{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);font-weight:700}
+
+/* responsive */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr; padding:10px}
+  .sidebar{order:2}
+  .content{order:1}
+  .map{height:55vh}
+}

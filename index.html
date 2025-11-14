@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Waste — Dashboard</title>
+
+  <!-- Leaflet (map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+e2kC4b+0VQZJvZ2ib3mXxImpQ8qg+7h2f2jvCqtM=" crossorigin="" />
+  <!-- Icons (Heroicons-like lightweight) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- LOGIN SCREEN -->
+    <main id="login-screen" class="centered-card">
+      <div class="card login-card">
+        <div class="brand">
+          <div class="logo">SW</div>
+          <div>
+            <h1>Smart Waste</h1>
+            <p class="muted">Waste Management & Route Optimization — Demo</p>
+          </div>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label class="label">Username</label>
+          <input id="username" class="input" placeholder="admin" required />
+          <label class="label">Password</label>
+          <input id="password" class="input" type="password" placeholder="demo" required />
+          <div class="row space">
+            <div>
+              <label class="label small"><input id="remember" type="checkbox" /> Remember</label>
+            </div>
+            <button class="btn primary" type="submit"><i class="fa fa-right-to-bracket"></i> Login</button>
+          </div>
+
+          <div class="hint">Use <strong>admin/demo</strong> or <strong>driver/demo</strong> to try roles.</div>
+        </form>
+      </div>
+    </main>
+
+    <!-- APP LAYOUT -->
+    <div id="main-app" class="hidden">
+      <header class="topbar">
+        <div class="left">
+          <div class="logo small">SW</div>
+          <h2>Smart Waste — Dashboard</h2>
+        </div>
+        <div class="right">
+          <div class="kpi">
+            <div id="kpi-overflow" class="kpi-card">
+              <div class="kpi-number" id="kpiOverflowValue">0</div>
+              <div class="kpi-label">At-Risk Bins</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-number" id="kpiRoutes">0</div>
+              <div class="kpi-label">Planned Routes</div>
+            </div>
+            <div class="user-menu" id="userMenu">
+              <div class="user-name" id="userName">Admin</div>
+              <select id="roleSelect" class="select">
+                <option value="admin">Admin</option>
+                <option value="driver">Driver</option>
+              </select>
+              <button id="logoutBtn" class="btn">Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+          <div class="panel">
+            <h3>Data & Tools</h3>
+            <div class="control-row">
+              <label class="small-muted">Bins</label>
+              <div class="row gap">
+                <button id="loadSampleBtn" class="btn">Load Sample</button>
+                <button id="saveBtn" class="btn">Save</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <label class="small-muted">Import / Export</label>
+              <input id="fileInput" type="file" accept=".json" />
+              <div class="row gap">
+                <button id="importBtn" class="btn">Import JSON</button>
+                <button id="exportJsonBtn" class="btn">Export JSON</button>
+                <button id="exportCsvBtn" class="btn">Export CSV</button>
+              </div>
+            </div>
+
+            <hr />
+
+            <h4>Routing</h4>
+            <div class="row gap">
+              <button id="generateRoutesBtn" class="btn primary full">Generate Routes</button>
+              <button id="clearRoutesBtn" class="btn full">Clear Routes</button>
+            </div>
+            <label class="small-muted">Route options</label>
+            <div class="row gap">
+              <select id="vehicleCount" class="select">
+                <option value="1">1 vehicle</option>
+                <option value="2" selected>2 vehicles</option>
+                <option value="3">3 vehicles</option>
+                <option value="4">4 vehicles</option>
+              </select>
+              <select id="priorityThreshold" class="select">
+                <option value="70">Priority ≥ 70%</option>
+                <option value="80" selected>Priority ≥ 80%</option>
+                <option value="90">Priority ≥ 90%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel small-panel">
+            <h4>Bin List</h4>
+            <div id="binsList" class="list"></div>
+          </div>
+
+          <div class="panel small-panel">
+            <h4>Route Summary</h4>
+            <div id="routesSummary" class="list"></div>
+          </div>
+        </aside>
+
+        <!-- MAIN MAP & CONTENT -->
+        <main class="content">
+          <div id="map" class="map"></div>
+          <div class="floating panel control-floating">
+            <div class="row space">
+              <div class="small-muted">Map Controls</div>
+              <div>
+                <button id="zoomToFit" class="btn">Fit</button>
+                <button id="toggleHeat" class="btn">Toggle Heat</button>
+                <button id="simulateBtn" class="btn">Simulate</button>
+              </div>
+            </div>
+            <div class="small-muted" style="margin-top:8px">Tip: Click a bin marker to inspect or lock it.</div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <div>Smart Waste — Demo • Local Prototype • No backend required</div>
+        <div class="small-muted">Made for project report — includes simple client-side route-generation.</div>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-o9N1jG3w6kzl3pA0z2Gz3x+F8Q4S9n0q1A+6t0bQ88k=" crossorigin=""></script>
+
+  <!-- App script -->
+  <script src="app.js"></script>
+</body>
+</html>
